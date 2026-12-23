@@ -1,0 +1,33 @@
+@font-face {
+  font-family: "Black Han Sans";
+  src: url("@fontsource/black-han-sans/files/black-han-sans-korean-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Black Han Sans Latin";
+  src: url("@fontsource/black-han-sans/files/black-han-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans KR";
+  font-weight: 400;
+  src: url("@fontsource/ibm-plex-sans-kr/files/ibm-plex-sans-kr-korean-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans KR";
+  font-weight: 600;
+  src: url("@fontsource/ibm-plex-sans-kr/files/ibm-plex-sans-kr-korean-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans KR Latin";
+  font-weight: 400;
+  src: url("@fontsource/ibm-plex-sans-kr/files/ibm-plex-sans-kr-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans KR Latin";
+  font-weight: 600;
+  src: url("@fontsource/ibm-plex-sans-kr/files/ibm-plex-sans-kr-latin-600-normal.woff2") format("woff2");
+}
