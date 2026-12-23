@@ -1,0 +1,43 @@
+:root {
+  --board: #0b5a3a;
+  --board-text: #ffffff;
+  --board-quiet: #cfe5d8;
+  --paper: #ffffff;
+  --ink: #151515;
+  --ink-quiet: #565b58;
+  --rule: #c8cec9;
+  --field: #7b827d;
+  --red: #cf2018;
+  --yellow: #ffc414;
+  --blue: #1b4ea2;
+  --blank-stripe: #3b3b3b;
+
+  --font-text: "IBM Plex Sans KR", "IBM Plex Sans KR Latin", sans-serif;
+  --font-sign: "Black Han Sans Latin", "Black Han Sans", var(--font-text);
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-sign: 2.25rem;
+  --text-name: clamp(2.5rem, 4.4vw, 5.5rem);
+  --text-name-long: clamp(2.25rem, 2.7vw, 3.25rem);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  --corner: 3px;
+  --line: 1px;
+  --stroke: 2px;
+  --focus: 3px;
+  --tap: 44px;
+  --tap-small: 32px;
+
+  --ledger-width: clamp(300px, 24vw, 420px);
+  --turn-width: clamp(260px, 22vw, 420px);
+  --form-width: 1320px;
+  --dialog-width: 480px;
+}
