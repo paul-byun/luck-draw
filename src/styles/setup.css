@@ -1,0 +1,178 @@
+.setup {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100dvh;
+}
+
+.setup-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  width: min(100%, var(--form-width));
+  margin: 0 auto;
+}
+
+.setup-part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  min-height: 0;
+  padding: var(--s6) var(--s5) 0;
+}
+
+.setup-part + .setup-part {
+  border-left: var(--line) solid var(--rule);
+}
+
+.names-form,
+.range-form,
+.prize-form {
+  display: grid;
+  align-items: end;
+  gap: var(--s3);
+}
+
+.names-form {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.range-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+}
+
+.prize-form {
+  grid-template-columns: minmax(0, 1fr) 6rem auto;
+}
+
+.names {
+  display: block;
+  resize: vertical;
+}
+
+.roster,
+.prize-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-top: var(--stroke) solid var(--ink);
+}
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  align-content: start;
+  column-gap: var(--s5);
+}
+
+.roster li,
+.prize-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--tap);
+  border-bottom: var(--line) solid var(--rule);
+}
+
+.roster .empty {
+  grid-column: 1 / -1;
+  border-bottom: 0;
+}
+
+.roster-name,
+.setup .prize-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.prize-name {
+  font-weight: 600;
+}
+
+.prize-quantity {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.blank-row {
+  color: var(--ink-quiet);
+}
+
+.blank-note {
+  font-size: var(--text-s);
+}
+
+.prize-edit {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 5rem auto auto;
+  gap: var(--s2);
+  padding: var(--s2) 0;
+}
+
+.start-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s5);
+  padding: var(--s4) max(var(--s5), (100vw - var(--form-width)) / 2 + var(--s5));
+  background: var(--board);
+  color: var(--board-text);
+}
+
+.summary {
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+
+.start-hint {
+  color: var(--board-quiet);
+}
+
+@media (max-width: 860px) {
+  .setup {
+    display: block;
+    height: auto;
+  }
+
+  .setup-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .setup-part {
+    padding: var(--s5) var(--s4);
+  }
+
+  .setup-part + .setup-part {
+    border-left: 0;
+  }
+
+  .names-form,
+  .range-form,
+  .prize-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .names-form > *,
+  .range-form > .button,
+  .prize-form > .button {
+    grid-column: 1 / -1;
+  }
+
+  .roster {
+    max-height: 60dvh;
+  }
+
+  .prize-edit {
+    grid-template-columns: minmax(0, 1fr) 5rem;
+  }
+
+  .start-bar {
+    position: sticky;
+    bottom: 0;
+    gap: var(--s4);
+    padding: var(--s3) var(--s4);
+  }
+
+  .start-bar .button-sign {
+    padding: 0 var(--s4);
+  }
+}

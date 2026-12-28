@@ -1,0 +1,282 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--text-m) / 1.5 var(--font-text);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1 {
+  font: 400 var(--text-sign) / 1.15 var(--font-sign);
+}
+
+h2 {
+  font: 600 var(--text-l) / 1.3 var(--font-text);
+}
+
+h1:focus {
+  outline: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus) solid var(--blue);
+  outline-offset: var(--stroke);
+}
+
+.board :focus-visible,
+.start-bar :focus-visible,
+.result-head :focus-visible {
+  outline-color: var(--board-text);
+}
+
+.sr-only {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.button,
+.button-board {
+  min-height: var(--tap);
+  padding: 0 var(--s4);
+  border: var(--line) solid var(--ink);
+  border-radius: var(--corner);
+  background: var(--paper);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button-main {
+  background: var(--yellow);
+}
+
+.button-danger {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--paper);
+}
+
+.button-board {
+  border-color: var(--board-quiet);
+  background: var(--board);
+  color: var(--board-text);
+}
+
+.button-board:hover {
+  background: var(--board-text);
+  color: var(--ink);
+}
+
+.button-sign {
+  min-height: calc(var(--tap) + var(--s5));
+  padding: 0 var(--s6);
+  border: 0;
+  border-radius: var(--corner);
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--font-sign);
+  font-size: var(--text-sign);
+  white-space: nowrap;
+}
+
+.button-sign:hover:not(:disabled) {
+  background: var(--board-text);
+}
+
+.button-sign:disabled {
+  background: var(--board-quiet);
+  color: var(--ink-quiet);
+}
+
+.button-text,
+.button-row {
+  min-height: var(--tap-small);
+  padding: 0 var(--s2);
+  border: 0;
+  background: none;
+  color: var(--ink-quiet);
+  font-size: var(--text-s);
+  text-decoration: underline;
+  text-underline-offset: var(--s1);
+  white-space: nowrap;
+}
+
+.button-text:hover:not(:disabled),
+.button-row:hover {
+  color: var(--ink);
+}
+
+.button-text:disabled {
+  color: var(--ink-quiet);
+  text-decoration: none;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s2) var(--s3);
+  border: var(--line) solid var(--field);
+  border-radius: var(--corner);
+  background: var(--paper);
+}
+
+.field {
+  display: grid;
+  gap: var(--s1);
+}
+
+.field-label {
+  font-size: var(--text-s);
+  color: var(--ink-quiet);
+}
+
+.error {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.error:empty {
+  display: none;
+}
+
+.empty {
+  color: var(--ink-quiet);
+}
+
+.part-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+}
+
+.part-head .button-text {
+  margin-left: auto;
+}
+
+.count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.received {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--tap-small);
+  font-size: var(--text-s);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.received input {
+  width: var(--text-l);
+  height: var(--text-l);
+  margin: 0;
+  accent-color: var(--board);
+}
+
+.dialog {
+  width: min(var(--dialog-width), 100vw - 2 * var(--s4));
+  padding: var(--s5);
+  border: var(--stroke) solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: var(--ink);
+  opacity: 0.6;
+}
+
+.dialog-title {
+  margin-bottom: var(--s3);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s5);
+}
+
+.notice {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s3) var(--s5);
+  background: var(--red);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.button-notice {
+  min-height: var(--tap);
+  padding: 0 var(--s4);
+  border: var(--line) solid var(--paper);
+  border-radius: var(--corner);
+  background: var(--red);
+  white-space: nowrap;
+}
+
+.notice :focus-visible {
+  outline-color: var(--paper);
+}

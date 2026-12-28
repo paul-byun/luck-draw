@@ -1,0 +1,23 @@
+{
+  "name": "luck-draw",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node scripts/test.mjs",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@fontsource/black-han-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-kr": "^5.3.1",
+    "@playwright/test": "1.66",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
